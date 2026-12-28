@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ADOC｜作業療法の目標設定アプリ</title>
+<meta name="description" content="ADOCは、対象者と作業療法士が、絵を見ながら一緒にリハビリの目標を決めるためのアプリです。使い方の紹介と、無料で使えるペーパー版のダウンロード。">
+<link rel="canonical" href="https://adocproject.com/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ADOC"><meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="ADOC｜作業療法の目標設定アプリ"><meta property="og:description" content="ADOCは、対象者と作業療法士が、絵を見ながら一緒にリハビリの目標を決めるためのアプリです。使い方の紹介と、無料で使えるペーパー版のダウンロード。">
+<meta property="og:url" content="https://adocproject.com/"><meta property="og:image" content="https://adocproject.com/img/ogp.png"><meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" href="img/favicon.png"><link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light;--red:#d4204f;--ink:#2b2724;--soft:#6a625c;--paper:#eef7f4;--rose:#fef1ef;--maru:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;--line:#e6dfd6}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.8 "Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}img{display:block;max-width:100%;height:auto}
+a{color:inherit}i{font-style:normal;display:inline-block}
+.in{max-width:1120px;margin:0 auto;padding:0 24px}
+section{padding:96px 0}
+h1,h2,h3,.btn,.logo,.proof dd,.tag{font-family:var(--maru)}
+h2{font-size:32px;line-height:1.45;font-weight:700;text-align:center}
+h2+.sub{text-align:center;color:var(--soft);margin-top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:8px 28px;border-radius:26px;background:var(--red);color:#fff;font-weight:700;text-decoration:none;border:2px solid var(--red)}
+.btn.ghost{background:transparent;color:var(--red)}
+.btn:hover{filter:brightness(.92)}
+:focus-visible{outline:3px solid #2a6fd6;outline-offset:3px}
+
+header{position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid var(--line)}
+header .in{max-width:1260px;display:flex;align-items:center;gap:28px;height:64px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:20px;letter-spacing:.04em;text-decoration:none;margin-right:auto}
+.logo img{width:36px;height:36px}
+header nav{display:flex;gap:26px}header nav a{text-decoration:none;font-size:15px;line-height:44px}header nav a:hover{color:var(--red)}
+header .btn{min-height:44px;padding:4px 20px;font-size:15px}
+header details{display:none;position:relative}
+
+.view[hidden]{display:none}
+.hero{background:var(--rose);padding:0;overflow:hidden}
+.hero .in{display:grid;max-width:1260px;grid-template-columns:1fr minmax(0,470px);align-items:center;gap:16px;height:600px}
+@media(min-width:1200px){.hero h1{white-space:nowrap}}.hero h1 i{white-space:nowrap}.hero h1{font:700 clamp(34px,4.2vw,54px)/1.55 var(--maru);letter-spacing:-.02em}
+.ipad{border:9px solid #2d2b2a;border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 18px 40px #5b483033}
+.trio{position:relative;height:470px}
+.trio>div{position:absolute;text-align:center}.trio .ipad{display:block}
+.trio b{display:inline-block;margin-bottom:8px;padding:0 14px;border-radius:14px;background:#fff;font:700 14px/28px var(--maru)}
+.trio .c{z-index:2;left:23%;width:54%;top:0}
+.trio .l,.trio .r{width:42%;top:70px}.trio .l{left:0;transform:rotate(-5deg)}.trio .r{right:0;transform:rotate(5deg)}
+.trio .l b{margin-right:50%}.trio .r b{margin-left:50%}
+.pic{mix-blend-mode:multiply}
+.scene .in{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:64px}.scene .pic img{display:block;width:100%;max-width:500px;margin:0 auto}
+.scene h2{text-align:left;font-size:34px}.scene p{font-size:17px;margin:16px 0 26px}
+.toward{padding:144px 0 208px}.toward h2{font-size:34px}.toward .two{margin-top:96px}.two{display:grid;grid-template-columns:1fr 1fr;gap:48px;max-width:860px;margin:40px auto 0}.two img{display:block;width:100%;height:auto}.close{text-align:center;font:700 30px/1.6 var(--maru);color:var(--red);margin-top:136px}
+.doors{background:var(--paper)}.doors ul{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.doors a{display:block;height:100%;background:#fff;border-radius:16px;padding:20px 16px 22px;text-decoration:none;text-align:center}.doors a:hover h3{color:var(--red)}
+.doors figure{height:140px;margin-bottom:14px}.doors img{width:100%;height:100%;object-fit:contain}
+.doors h3{font-size:19px;line-height:1.45}.doors p{font-size:14px;color:var(--soft);line-height:1.6;margin-top:4px}
+.back{text-align:center;padding:36px 0 44px}.back a{color:var(--red);font-weight:700;line-height:44px}
+
+.proof{padding:36px 0;border-bottom:1px solid var(--line)}.proof dd{color:var(--red)}
+.proof{max-width:820px;margin:20px auto 0;border:0}dl.proof{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
+.proof div{display:flex;flex-direction:column}.proof dd{order:-1}
+.proof dd{font-size:44px;font-weight:700;line-height:1.2}.proof dd small{font-size:18px;margin-left:3px}
+.proof dt{font-size:14px;line-height:1.6;margin-top:4px}
+
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}
+.three li{background:var(--rose);border-radius:16px;overflow:hidden}
+.three figure{height:240px;padding:26px 24px 0;display:grid;grid-template-rows:minmax(0,1fr)}.three img,.apps figure img,.loves img{width:100%;height:100%;object-fit:contain;object-position:50% 100%}
+.three div{padding:18px 24px 28px}.three h3{font-size:21px;line-height:1.5;margin-bottom:6px}
+
+.how{background:var(--paper)}.apps figure{height:180px;margin-bottom:20px}
+.loves{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin:40px 0 36px}.loves figure{height:240px}.mid{text-align:center}.last .pic{width:300px;margin:0 auto 20px}.last .pic img{width:100%}
+.tabs+.sub{text-align:center;color:var(--soft)}.tabs{display:flex;justify-content:center;gap:8px;margin:22px 0 14px}.tabs a{min-width:104px;text-align:center;line-height:44px;border-radius:22px;background:#fff;font:700 16px/44px var(--maru);text-decoration:none}.tabs [aria-current]{background:var(--red);color:#fff}
+.how li{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:72px;margin-top:64px}
+.how li:nth-child(even) figure{order:2}
+.how figure{justify-self:center;width:min(300px,100%);border:9px solid #2d2b2a;border-radius:24px;overflow:hidden;box-shadow:0 18px 40px #5b483026}
+.how h3{font-size:26px;line-height:1.5;display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.how h3 b{flex:none;width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;font-size:18px;display:grid;place-items:center}
+.how p{font-size:17px}
+
+.apps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}
+.apps li{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;padding:28px 24px;position:relative;background:#fff}
+.apps .main{border:2px solid var(--red)}
+.tag{position:absolute;top:-15px;left:24px;background:var(--red);color:#fff;font-size:13px;font-weight:700;line-height:28px;padding:0 14px;border-radius:14px}
+.apps .head{display:flex;gap:14px;align-items:center;margin-bottom:14px}.apps .head img{width:64px;height:64px;border-radius:14px;border:1px solid var(--line)}
+.apps h3{font-size:22px;line-height:1.3}.apps h3 small{display:block;font-size:14px;font-weight:400;color:var(--soft);margin-top:3px}
+.apps p{flex:1}.store{color:var(--red);font-weight:700;line-height:44px;text-underline-offset:4px}
+.apps .links{flex:none;display:flex;gap:24px}
+.apps .meta{flex:none;font-size:14px;color:var(--soft);margin:12px 0 6px}
+.get{display:flex;align-items:center;gap:14px;margin-top:26px}.get .btn{font-size:18px;min-height:58px;border-radius:29px;padding:8px 32px}.get small{color:var(--soft);font-size:14px;line-height:1.5}
+.hero .in{grid-template-rows:1fr auto auto 1fr;row-gap:0}.hero h1{grid-area:2/1}.get{grid-area:3/1}.trio{grid-area:1/2/5/3}
+.pdfs{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;max-width:860px;margin:40px auto 0}
+.pdfs li{background:#fff;border-radius:18px;padding:28px 22px 20px;text-align:center;display:flex;flex-direction:column}
+.sheets{position:relative;height:250px;margin-bottom:18px}.sheets img{position:absolute;left:50%;top:14px;width:160px;margin-left:-80px;border-radius:4px;box-shadow:0 3px 14px #5b48303d}
+.sheets img:nth-child(1){transform:translateX(52px) rotate(8deg)}.sheets img:nth-child(2){transform:translateX(-52px) rotate(-8deg)}
+.pdfs h3{font-size:23px;line-height:1.35}.pdfs h3 small{display:block;font-size:14px;color:var(--soft);font-weight:500}.pdfs p{margin:8px 0 18px;flex:1}.pdfs .meta{flex:none;font-size:13px;color:var(--soft);margin:8px 0 0}
+.after{background:var(--paper)}.form{max-width:760px;margin:34px auto 0;border-radius:14px;overflow:hidden;box-shadow:0 8px 28px #5b483026}.form img{width:100%}
+.after .three{margin-top:32px}.after .three li{background:#fff;padding:22px 22px 24px}.after .three h3{display:flex;align-items:center;gap:10px;margin:0 0 8px}.after h3 b{flex:none;width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;font-size:16px;display:grid;place-items:center}
+.next{margin-top:36px}
+.paper h3{font-size:20px}.paper ul{display:flex;flex-wrap:wrap;gap:8px 20px}.paper li,.paper a{font-weight:700;color:var(--red);line-height:44px}
+.fine{font-size:14px;color:var(--soft);margin-top:18px}
+
+.duo{background:var(--rose)}
+.papers{max-width:820px;margin:40px auto 0}
+.papers li{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:18px 0;border-bottom:1px solid var(--line)}
+.papers b{color:var(--red)}.papers small{display:block;font-size:14px;color:var(--soft)}
+.more{text-align:center;margin-top:32px}
+
+.tint{background:var(--paper)}
+.duo h2 i{white-space:nowrap}.faq,.mission{background:var(--rose)}
+.qa .a>*+*{margin-top:10px}.qa ol{list-style:decimal;padding-left:1.5em}.textlink{color:var(--red);font-weight:700;text-underline-offset:4px;line-height:44px}
+.find,.qa{max-width:760px;margin-inline:auto}.find h3{font-size:19px;margin-bottom:12px}#step2{margin-top:28px}
+.pick{display:flex;flex-wrap:wrap;gap:10px}.pick button{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:6px 18px;border:2px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);font:700 16px/1.4 var(--maru);cursor:pointer;touch-action:manipulation}
+.apps5 button{padding:6px 13px}.pick img{width:40px;height:40px;border-radius:9px;border:1px solid var(--line)}.pick [aria-pressed=true]{border-color:var(--red);color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+#find:not([hidden])+.qa{margin-top:28px;padding-top:8px;padding-bottom:8px}#find:not([hidden])+.qa h3{display:none}.qa details.end{border-bottom:0}.qa summary{touch-action:manipulation}
+@media(max-width:860px){.pick{display:grid;grid-template-columns:1fr 1fr}.pick button{padding:6px 8px;font-size:15px}.apps5 button:last-child{grid-column:1/-1}}
+.qa{background:#fff;border-radius:18px;padding:4px 24px 20px}.qa h3{margin-top:28px;font-size:19px;color:var(--red)}
+.qa details{border-bottom:1px solid var(--line)}.qa summary{padding:12px 0;font-weight:700;cursor:pointer}.qa .a{padding:0 0 18px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:36px}
+.cards button{position:relative;display:block;width:100%;padding:0;border:4px solid #fff;border-radius:16px;background:#fff;color:var(--ink);font:700 17px/1.5 var(--maru);cursor:pointer;overflow:hidden}
+.cards img{width:100%}.cards span{display:block;padding:8px 2px 10px}
+.cards [aria-pressed=true]{border-color:var(--red)}.cards [aria-pressed=true]::after{content:"✓";position:absolute;top:0;right:0;width:42px;line-height:38px;background:var(--red);color:#fff;font-size:20px;border-bottom-left-radius:12px}
+.answer{position:sticky;bottom:12px;margin-top:28px;background:#fff;border-radius:18px;padding:20px 24px;text-align:center;box-shadow:0 8px 28px #5b483026}
+.answer p{color:var(--soft)}.answer.on{border:2px solid var(--red)}.answer.on #said{font:700 22px/1.6 var(--maru);color:var(--ink)}
+.poem{max-width:620px;margin:44px auto 0;background:#fff;border-radius:18px;padding:44px 48px;font-size:18px;line-height:2}
+.poem p+p{margin-top:28px}.poem b{display:block;font:700 24px/1.7 var(--maru)}.poem .core{font:700 23px/1.7 var(--maru);color:var(--red)}.poem .sign{color:var(--soft);margin-top:10px}
+.mission h2{margin-bottom:22px}
+
+.last{text-align:center;background:var(--paper)}
+.last .btns{justify-content:center;margin-top:28px}
+footer{background:#2f2a27;color:#eee7e0;padding:48px 0 40px;font-size:15px}
+footer .in{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}footer a{text-decoration:none;line-height:36px}footer a:hover{text-decoration:underline}
+footer strong{font-size:20px;display:block}
+
+@media(max-width:860px){
+ section{padding:64px 0}h2{font-size:25px}.in{padding:0 20px}
+ header nav.wide{display:none}header .in{gap:10px;height:60px}header details{display:block}
+ header summary{list-style:none;cursor:pointer;width:44px;height:44px;display:grid;place-items:center}header summary::-webkit-details-marker{display:none}
+ header summary span,header summary span::before,header summary span::after{display:block;width:22px;height:2px;background:var(--ink)}header summary span{position:relative}
+ header summary span::before,header summary span::after{content:"";position:absolute}header summary span::before{top:-7px}header summary span::after{top:7px}
+ header details nav{position:absolute;right:-20px;top:52px;width:240px;background:#fff;border:1px solid var(--line);flex-direction:column;gap:0;box-shadow:0 12px 24px #0002}
+ header details nav a{padding:4px 20px;border-bottom:1px solid var(--line)}
+ .hero .in{grid-template-columns:minmax(0,1fr);gap:0;height:auto;padding-top:34px}
+ .hero h1{white-space:normal;font-size:min(11.2vw,60px);line-height:1.42}
+ .trio{height:286px;margin:26px -8px 0;max-width:480px}.trio .ipad{border-width:6px;border-radius:18px}.trio b{font-size:13px;line-height:26px;padding:0 11px}.trio .l,.trio .r{top:46px;width:45%}
+ .scene{padding-bottom:32px}.toward{padding:96px 0 144px}.toward h2{font-size:min(7.4vw,34px)}.toward .two{margin-top:60px}.two{gap:10px;margin-top:24px}.close{font-size:min(6vw,28px);margin-top:88px}.scene .in{grid-template-columns:minmax(0,1fr);gap:32px}.scene .pic{order:2;width:min(320px,100%);margin:0 auto}.scene h2{font-size:min(8vw,40px)}.scene p{font-size:16px}
+ .doors{padding:40px 0}.doors ul{grid-template-columns:minmax(0,1fr);gap:12px}.doors a{display:grid;grid-template-columns:minmax(0,1fr) 96px;grid-template-rows:1fr auto auto 1fr;column-gap:12px;padding:12px 16px 12px 20px;text-align:left}.doors figure{grid-area:1/2/5/3;height:72px;margin:0}.doors h3{grid-row:2;font-size:18px}.doors p{grid-row:3;margin:0}
+ .proof{padding:26px 0}.proof dd{font-size:30px}.proof dd small{font-size:14px}.proof dt{font-size:12.5px}
+ .three figure{height:230px} .three,.apps{grid-template-columns:minmax(0,1fr);margin-top:36px}.apps{gap:28px}
+ .how li{grid-template-columns:minmax(0,1fr);gap:20px;margin-top:48px}.how li:nth-child(even) figure{order:0}.how figure{width:240px;order:0}.how h3{font-size:22px}.how p{font-size:16px}
+ .duo h2{font-size:min(6.1vw,25px)} .hero .in{grid-template-rows:none}.hero h1,.get,.trio{grid-area:auto}.get{margin-top:20px;gap:10px}.get .btn{padding:8px 22px;font-size:17px}.get small{font-size:13px}
+ .pdfs{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:28px}.after .three{gap:12px;margin-top:20px}.form{margin-top:24px}
+ .cards{grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}.cards button{font-size:16px}.answer{padding:14px 16px}.answer.on #said{font-size:18px}
+ .qa{padding:4px 18px 16px}.poem{padding:28px 20px;font-size:16px}.poem b,.poem .core{font-size:20px}
+ .loves{grid-template-columns:repeat(3,72%);gap:20px;margin:28px -20px;padding:0 20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px}.loves figure{height:200px;scroll-snap-align:start}
+ footer .in{grid-template-columns:minmax(0,1fr);gap:20px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.topaper .in{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;max-width:860px}.topaper .sheets{margin:0}.topaper .get{margin-top:22px}.topaper h2{text-align:left;margin-bottom:12px}
+@media(max-width:860px){.topaper .in{grid-template-columns:1fr;gap:26px;text-align:center}.topaper h2{text-align:center}.topaper .get{flex-direction:column}}
+.chart{max-width:820px;margin:36px auto 0}.chart figcaption{font:700 17px/1.6 var(--maru)}.chart ol{list-style:none;margin:14px 0 0;padding:0 0 28px;height:250px;display:flex;align-items:stretch;gap:2px}
+.chart li{flex:1;min-width:0;position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;border-bottom:1px solid var(--line);padding-top:24px}.chart li b{font-weight:400;font-size:13px;line-height:22px;color:var(--soft)}
+.chart li span{flex:0 1 auto;width:min(24px,76%);background:var(--red);border-radius:4px 4px 0 0}.chart li small{position:absolute;top:100%;font-size:13px;line-height:26px;color:var(--soft)}.chart .q{opacity:0}
+.chart p{font-size:13px;line-height:1.7;color:var(--soft);margin:8px 0 0}.sel{max-width:820px;margin:44px auto 0;font-size:20px}.sel+.papers{margin-top:8px}
+.aim{text-align:center;font:700 26px/1.5 var(--maru);margin-top:26px}.how .aim{font-size:26px}.aim+.sub{text-align:center;color:var(--soft);margin-top:4px}
+.diff{display:grid;grid-template-columns:96px repeat(3,1fr);grid-template-rows:repeat(7,auto);column-gap:28px;margin-top:44px}
+.diff>li,.diff dl{display:grid;grid-template-rows:subgrid}.diff>li{grid-row:1/8}.diff dl{grid-row:3/7}
+.diff .ipad{width:190px;height:236px;justify-self:center;border-width:7px;border-radius:18px;box-shadow:0 10px 24px #5b483026}.diff .ipad img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.diff h3{display:flex;align-items:center;justify-content:center;gap:10px;font-size:23px;margin:20px 0 14px}.diff h3 img{width:38px;height:38px;border-radius:9px;border:1px solid var(--line)}
+.diff dl>div,.labels b{border-top:1px solid var(--line);padding:16px 0}.diff dt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.labels b{font-size:14px;line-height:28px;color:var(--soft)}.labels b:nth-child(1){grid-row:3}.labels b:nth-child(2){grid-row:4}.labels b:nth-child(3){grid-row:5}.labels b:nth-child(4){grid-row:6}
+.diff .why dd{font:700 18px/1.6 var(--maru);color:var(--red)}.diff .links{grid-row:7;display:flex;flex-wrap:wrap;gap:0 24px;border-top:1px solid var(--line);padding-top:10px}
+.buy{max-width:680px;margin:56px auto 0}.buy h3{font-size:19px}.buy ul{margin-top:8px}.buy li{display:grid;grid-template-columns:1fr 1.3fr 1fr auto;gap:12px;align-items:center;border-bottom:1px solid var(--line);line-height:52px}.buy small{grid-column:1/-1;font-size:14px;line-height:1.6;color:var(--soft);margin-top:-8px;padding-bottom:12px}
+@media(max-width:860px){.aim,.how .aim{font-size:22px}
+.diff{display:block;margin-top:28px}.diff .labels{display:none}.diff>li{display:block;border:1px solid var(--line);border-radius:18px;padding:26px 20px 12px;margin-top:22px}.diff .ipad{display:block;margin:0 auto}
+.diff dl{display:block}.diff dl>div{display:grid;grid-template-columns:74px 1fr;gap:10px;padding:12px 0}.diff .why dd{font-size:17px}.diff dt{position:static;width:auto;height:auto;clip-path:none;font-size:14px;line-height:28px;color:var(--soft)}
+.buy li{grid-template-columns:auto 1fr auto auto;gap:10px;font-size:14px}}
+.second{margin-top:88px}.second+.sub{text-align:center;color:var(--soft);margin-top:10px}@media(min-width:861px){.diff.two{grid-template-columns:96px 1fr 1fr;max-width:820px;margin-inline:auto}}
+@media(max-width:860px){.tabs{gap:6px}.tabs a{min-width:0;flex:1;font-size:15px}}
+.semi{display:grid;grid-template-columns:300px 1fr;gap:56px;align-items:center;max-width:820px;margin:40px auto 0}.semi figure{position:relative}.semi img{width:100%;border-radius:8px;box-shadow:0 8px 28px #5b483026}
+.semi figcaption{position:absolute;top:-14px;left:-10px;background:var(--ink);color:#fff;font:700 14px/32px var(--maru);padding:0 16px;border-radius:16px}.semi h3{font-size:19px;color:var(--red)}.semi p+h3{margin-top:28px}.semi p{margin-top:4px}
+@media(max-width:860px){.semi{grid-template-columns:1fr;gap:28px}.semi figure{width:min(280px,86%);margin:0 auto}}
+.oden{max-width:760px;margin:36px auto 0}.oden img{width:100%;border-radius:18px}
+.story{max-width:640px;margin:44px auto 0}.story li+li{margin-top:28px}.story h3{font-size:22px;color:var(--red)}.story p{margin-top:4px;font-size:17px}
+#case blockquote{max-width:640px;margin:28px auto 0;background:#fff;border-radius:18px;padding:22px 26px}.story+blockquote{margin-top:44px!important}#case blockquote p{font:700 20px/1.7 var(--maru)}#case cite{display:block;font-style:normal;font-size:14px;color:var(--soft);margin-top:6px}
+.case{display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:center;max-width:620px;margin:64px auto 0;background:#fff;border-radius:18px;overflow:hidden;text-decoration:none;line-height:1.6}.case img{width:100%;height:120px;object-fit:cover}.case b{display:block;font:700 20px/1.5 var(--maru);color:var(--red)}.case span{padding:12px 20px 12px 0}
+@media(max-width:860px){.case{grid-template-columns:116px 1fr;gap:16px;margin-top:48px;font-size:15px}}
+.mark{grid-area:1/1;align-self:end;width:84px;height:84px;border-radius:19px;border:1px solid var(--line);margin-bottom:22px}
+.doors .icons{display:grid;grid-template-columns:repeat(2,62px);gap:14px;place-content:center}.doors .icons img{width:62px;height:62px;border-radius:14px;border:1px solid var(--line)}.doors svg{width:100%;height:100%}
+.doors .forms{display:flex;justify-content:center;align-items:center}.doors .forms img{width:auto;height:86%;border:1px solid var(--line);border-radius:4px;box-shadow:0 3px 10px #5b483026}.doors .forms img:nth-child(1){transform:rotate(-7deg);margin-right:-34px}.doors .forms img:nth-child(2){position:relative;z-index:1;height:96%}.doors .forms img:nth-child(3){transform:rotate(7deg);margin-left:-34px}
+@media(max-width:860px){.doors .forms img:nth-child(1){margin-right:-26px}.doors .forms img:nth-child(3){margin-left:-26px}}
+.found{padding-top:48px}button.store,button.textlink{border:0;background:none;padding:0;font:inherit;font-weight:700;color:var(--red);text-decoration:underline;text-underline-offset:4px;cursor:pointer;min-height:44px}.addr{display:block;font-size:14px;color:var(--soft)}
+.ask{background:var(--rose)}.ask+.faq{padding-top:8px}#faq .use,#research .use{max-width:480px;margin-inline:auto}
+.c-a1{background:#e9f3fb}.c-a2{background:#fdedf0}.c-s{background:#fdf5e0}.c-h{background:#e6f5ee}
+.lead{padding:32px 0 40px}.steps{padding:24px 0 96px}.steps li:first-child{margin-top:0}
+.bar{background:var(--on);position:sticky;top:65px;z-index:8;padding:20px 20px}.bar::after{content:"";position:absolute;left:0;right:0;top:100%;height:16px;background:linear-gradient(var(--on),transparent);pointer-events:none}.bar .tabs{gap:14px;margin:0}.bar .tabs a{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:104px;padding:6px 8px 2px;border:3px solid transparent;border-radius:18px;background:none;font-size:14px;line-height:22px}.bar .tabs a:not([aria-current]):hover{background:#ffffff80}
+.bar .tabs img{width:44px;height:44px;border-radius:10px;border:1px solid var(--line)}.b-a1{--on:#e9f3fb}.b-a2{--on:#fdedf0}.b-s{--on:#fdf5e0}.b-h{--on:#e6f5ee}.bar .tabs [aria-current]{background:#fff;border-color:var(--red);color:var(--red)}
+.open{display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:40px}.open h2{text-align:left;font-size:20px;color:var(--red)}.open .aim{text-align:left;font-size:clamp(30px,3.3vw,42px);line-height:1.5;margin-top:10px}.open .aim i{white-space:nowrap}.open .aim+.sub{text-align:left;font-size:17px;margin-top:16px}.open .use img{width:100%}
+@media(max-width:860px){.mark{grid-area:auto;width:64px;height:64px;border-radius:15px;margin-bottom:14px}
+.doors .icons{grid-template-columns:repeat(2,32px);gap:8px}.doors .icons img{width:32px;height:32px;border-radius:8px}
+.lead{padding:20px 0 24px}.steps{padding-bottom:64px}.bar{top:61px;padding:12px 12px}.bar .tabs{gap:4px}.bar .tabs a{min-width:0;padding:4px 2px 1px;font-size:12px;line-height:18px;border-width:2px;border-radius:12px;gap:2px}.bar .tabs img{width:36px;height:36px;border-radius:9px}
+.open{grid-template-columns:minmax(0,1fr);gap:18px}.open h2{font-size:17px}.open .aim{font-size:min(7.2vw,34px);margin-top:4px}.open .aim+.sub{font-size:15px;margin-top:8px}}
+@media(min-width:861px) and (max-width:1000px){header .wide{gap:15px;font-size:14px}header .wide a{white-space:nowrap}}
+header .lg{display:block;position:relative;font-size:15px}.lg summary{list-style:none;cursor:pointer;line-height:44px;white-space:nowrap}.lg summary::-webkit-details-marker{display:none}.lg summary:hover{color:var(--red)}
+.lg summary::after{content:"";display:inline-block;width:7px;height:7px;margin:0 3px 3px 9px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}.lg[open] summary::after{transform:translateY(4px) rotate(225deg)}
+.lg div{position:absolute;right:0;top:52px;min-width:150px;padding:6px 0;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 24px #0002}header .lg div a{display:block;padding:0 20px;font-size:15px;line-height:44px}
+@media(max-width:1000px){header .wide .lg{font-size:14px}}</style>
+</head>
+<body>
+<header><div class="in">
+  <a class="logo" href="#home"><img src="img/icon_a2.jpg" alt="">ADOC</a>
+  <nav class="wide" aria-label="メニュー"><a href="#how-1">使い方</a><a href="#apps">アプリ</a><a href="#paper">ペーパー版</a><a href="#patient">リハビリを受ける方へ</a><a href="#research">研究、セミナー</a><a href="#faq">困ったとき</a></nav>
+  <details id="menu"><summary aria-label="メニュー"><span></span></summary><nav><a href="#how-1">使い方</a><a href="#apps">アプリ</a><a href="#paper">ペーパー版</a><a href="#patient">リハビリを受ける方へ</a><a href="#research">研究、セミナー</a><a href="#faq">困ったとき</a></nav></details>
+</div></header>
+
+<main>
+<div class="view" id="home">
+<section class="hero"><div class="in">
+  <img class="mark" src="img/icon_a2.jpg" width="256" height="256" alt="ADOC">
+  <h1><i>リハビリとは、</i><br><i>人生で大切に</i><i>してきたことを、</i><br><i>振り返る時間。</i></h1>
+  <div class="trio">
+    <div class="l"><b>ADOC-S</b><span class="ipad"><img src="img/s1.jpg" width="768" height="1024" alt="ADOC-Sの画面。食事や着替えなど、子どもの生活の絵が並んでいる"></span></div>
+    <div class="c"><b>ADOC-2</b><span class="ipad"><img src="img/ui1.jpg" width="768" height="1100" alt="ADOC-2の画面。仕事や学習の絵が並び、大切なものに星が付いている"></span></div>
+    <div class="r"><b>ADOC-H</b><span class="ipad"><img src="img/h1.jpg" width="768" height="1024" alt="ADOC-Hの画面。料理で手を使う場面の絵が並んでいる"></span></div>
+  </div>
+</div></section>
+<section class="scene"><div class="in">
+  <div class="pic"><img src="img/s_memory.webp" width="1200" height="1563" alt="女性が、家族のごはん、庭の花、夏祭りを思い出しながら、作業療法士に話している。机にはADOC-2の画面がある"></div>
+  <div><h2>その続きを、<br>つくる時間。</h2>
+  <p>ADOCは、絵を見ながら、対象者と作業療法士が一緒に目標を決めるアプリです。</p></div>
+</div></section>
+<section class="toward"><div class="in">
+  <h2><i>まずは一緒に、</i><i>やってみましょう。</i></h2>
+  <div class="two"><img src="img/s_bars.webp" width="900" height="1259" alt="平行棒で立つ練習をしながら、孫と料理をするところを思い浮かべている"><img src="img/s_kitchen.webp" width="900" height="1259" alt="台所で立って料理の練習をしながら、家族と食卓を囲むところを思い浮かべている"></div>
+  <p class="close"><i>「してもらう」リハビリから、</i><i>「やりたい」リハビリへ。</i></p>
+</div></section>
+<section class="doors"><div class="in"><ul>
+<li><a href="#apps"><figure class="icons"><img src="img/icon_a1.jpg" width="256" height="256" alt="ADOC"><img src="img/icon_a2.jpg" width="256" height="256" alt="ADOC-2"><img src="img/icon_s.jpg" width="256" height="256" alt="ADOC-S"><img src="img/icon_h.jpg" width="256" height="256" alt="ADOC-H"></figure><h3>アプリ</h3><p>アプリの違いを見る</p></a></li>
+<li><a href="#patient"><figure class="pic"><img src="img/s_koui.webp" width="944" height="768" alt="男性が上着の袖を通す練習をし、作業療法士が手伝っている"></figure><h3><i>リハビリを</i><i>受ける方へ</i></h3><p>大切なことを話すために</p></a></li>
+<li><a href="#research"><figure class="pic"><img src="img/s_gakkai.webp" width="872" height="692" alt="学会で、棒グラフを示しながら発表している"></figure><h3>研究、セミナー</h3><p>論文とプチセミナー</p></a></li>
+<li><a href="#paper"><figure class="forms"><img src="img/p_2_1.jpg" width="520" height="736" alt=""><img src="img/p_2_5.jpg" width="520" height="736" alt="ADOC-2のペーパー版の用紙"><img src="img/p_2_2.jpg" width="520" height="736" alt=""></figure><h3>ペーパー版</h3><p>無料でダウンロード</p></a></li>
+</ul></div></section>
+</div>
+<div class="view" id="paper" hidden>
+<section class="duo"><div class="in">
+  <h2>ペーパー版</h2><p class="sub"><i>無料です。</i><i>登録も、いりません。</i><i>印刷すれば、すぐに使えます。</i></p>
+  <ul class="pdfs">
+    <li><div class="sheets" role="img" aria-label="ADOC-2のペーパー版。身の回りのこと、趣味、目標を書く用紙"><img src="img/p_2_5.jpg" width="520" height="736" alt=""><img src="img/p_2_1.jpg" width="520" height="736" alt=""><img src="img/p_2_2.jpg" width="520" height="736" alt=""></div>
+      <h3>ADOC-2<small>病院、施設、在宅で</small></h3><p>生活場面の絵を選ぶ5枚と、目標を書く用紙1枚です。</p>
+      <a class="btn" href="pdf/adoc2-paper.pdf" download>ダウンロード</a><p class="meta">PDF、6ページ、8.3MB</p></li>
+    <li><div class="sheets" role="img" aria-label="ADOC-Sのペーパー版。身の回りのこと、学校生活、遊び"><img src="img/p_-s_4.jpg" width="520" height="736" alt=""><img src="img/p_-s_2.jpg" width="520" height="736" alt=""><img src="img/p_-s_1.jpg" width="520" height="736" alt=""></div>
+      <h3>ADOC-S<small>学校、園で</small></h3><p>身の回りのこと、学校生活、遊びの絵が4枚です。</p>
+      <a class="btn" href="pdf/adoc-s-paper.pdf" download>ダウンロード</a><p class="meta">PDF、4ページ、0.8MB</p></li>
+    <li><div class="sheets" role="img" aria-label="ADOC-Hのペーパー版。食事、更衣、料理"><img src="img/p_-h_6.jpg" width="520" height="694" alt=""><img src="img/p_-h_3.jpg" width="520" height="694" alt=""><img src="img/p_-h_1.jpg" width="520" height="694" alt=""></div>
+      <h3>ADOC-H<small>手のリハビリで</small></h3><p>食事、更衣、料理など、手を使う場面の絵が8枚です。</p>
+      <a class="btn" href="pdf/adoc-h-paper.pdf" download>ダウンロード</a><p class="meta">PDF、8ページ、7.0MB</p></li>
+    <li><div class="sheets" role="img" aria-label="ADOC-DRFのペーパー版。固定期、自動運動開始、仮骨形成の時期ごとの絵"><img src="img/p_drf_3.jpg" width="520" height="694" alt=""><img src="img/p_drf_2.jpg" width="520" height="694" alt=""><img src="img/p_drf_1.jpg" width="520" height="694" alt=""></div>
+      <h3>ADOC-DRF<small>橈骨遠位端骨折の手術後に</small></h3><p>手術後の時期に合わせて、手を使う場面を選びます。時期は目安です。療法士と相談しながら使ってください。</p>
+      <a class="btn" href="pdf/adoc-drf-paper.pdf" download>ダウンロード</a><p class="meta">PDF、4ページ、1.6MB</p></li>
+  </ul>
+</div></section>
+<section class="after"><div class="in">
+  <h2>印刷後の使い方</h2><p class="sub">ADOC-2の用紙の例です</p>
+  <div class="form"><img src="img/p_form.jpg" width="1240" height="456" alt="目標を書く用紙。選んだイラスト、選んだ理由、目標、行動計画、満足度、実行度の欄がある"></div>
+  <ol class="three">
+    <li><h3><b>1</b>絵を見て選ぶ</h3><p>一緒に用紙を見ながら、大切なことを選び、理由を書きます。</p></li>
+    <li><h3><b>2</b>目標を書く</h3><p>誰が、どこで、いつまでに。目標と、本人が取り組むことを書きます。</p></li>
+    <li><h3><b>3</b>アウトカムを評価する</h3><p>満足度と実行度を5点満点で付け、あとでもう一度確かめます。</p></li>
+  </ol>
+  <p class="mid next"><i>アプリなら、選ぶだけで目標が文になります。</i><br><a class="store" href="#how">アプリの使い方を見る</a></p>
+</div></section>
+<p class="back"><a href="#home">トップへ戻る</a></p>
+</div>
+<div class="view" id="how-1" hidden>
+<div class="bar b-a1"><nav class="tabs" aria-label="アプリを選ぶ"><a href="#how-1" aria-current="page"><img src="img/icon_a1.jpg" width="256" height="256" alt="">ADOC</a><a href="#how"><img src="img/icon_a2.jpg" width="256" height="256" alt="">ADOC-2</a><a href="#how-s"><img src="img/icon_s.jpg" width="256" height="256" alt="">ADOC-S</a><a href="#how-h"><img src="img/icon_h.jpg" width="256" height="256" alt="">ADOC-H</a></nav></div>
+<section class="how lead c-a1"><div class="in">
+  <div class="open"><div><h2>使い方</h2><p class="aim"><i>大切な作業を見つけて、</i><i>目標にする</i></p><p class="sub">病院、施設、在宅で、対象者と一緒に</p></div>
+  <div class="use"><img src="img/use_a1.webp" width="1200" height="864" alt="高齢の女性がiPadの絵を指さし、作業療法士が聞いている"></div></div>
+</div></section>
+<section class="how steps c-a1"><div class="in">
+  <ol>
+    <li><figure><img src="img/a1.jpg" width="576" height="752" alt="趣味の絵が並び、大切なものに赤いタグが付いている画面"></figure><div><h3><b>1</b>それぞれ選ぶ</h3><p>対象者が大切な作業の絵を選び、重要度を付けます。作業療法士も、必要だと思う絵を選びます。</p></div></li>
+    <li><figure><img src="img/a1_2.jpg" width="576" height="752" alt="対象者が選んだ絵が左に、作業療法士が選んだ絵が右に並ぶ画面"></figure><div><h3><b>2</b>すり合わせる</h3><p>左に対象者、右に作業療法士の選んだ絵が並びます。話し合って、5つまでに絞ります。</p></div></li>
+    <li><figure><img src="img/a1_3.jpg" width="576" height="752" alt="重要度と緊急度の表の上に、選んだ絵を置く画面"></figure><div><h3><b>3</b>順番を決める</h3><p>重要度と緊急度の表の上で絵を動かしながら、どれから取り組むかを話し合います。</p></div></li>
+    <li><figure><img src="img/a1_4.jpg" width="576" height="752" alt="選んだ作業と満足度が並ぶ、リハビリテーション計画書の画面"></figure><div><h3><b>4</b>計画書にする</h3><p>いまの満足度を付け、支援プランを書きます。計画書はPDFで渡せます。</p></div></li>
+  </ol>
+</div></section>
+<p class="back"><a href="#home">トップへ戻る</a></p>
+</div>
+<div class="view" id="how" hidden>
+<div class="bar b-a2"><nav class="tabs" aria-label="アプリを選ぶ"><a href="#how-1"><img src="img/icon_a1.jpg" width="256" height="256" alt="">ADOC</a><a href="#how" aria-current="page"><img src="img/icon_a2.jpg" width="256" height="256" alt="">ADOC-2</a><a href="#how-s"><img src="img/icon_s.jpg" width="256" height="256" alt="">ADOC-S</a><a href="#how-h"><img src="img/icon_h.jpg" width="256" height="256" alt="">ADOC-H</a></nav></div>
+<section class="how lead c-a2"><div class="in">
+  <div class="open"><div><h2>使い方</h2><p class="aim"><i>具体的な目標をつくる</i></p><p class="sub">病院、施設、在宅で、対象者と一緒に</p></div>
+  <div class="use"><img src="img/use_a2.webp" width="1200" height="864" alt="高齢の男性と作業療法士が、iPadの絵を一緒に指さしている"></div></div>
+</div></section>
+<section class="how steps c-a2"><div class="in">
+  <ol>
+    <li><figure><img src="img/ui1.jpg" width="768" height="1100" alt="仕事や学習の絵が並び、星が付いている画面"></figure><div><h3><b>1</b>選ぶ</h3><p>大切な作業の絵を選び、星で重みを付けます。</p></div></li>
+    <li><figure><img src="img/ui2.jpg" width="768" height="1100" alt="選んだ作業から目標を絞る画面"></figure><div><h3><b>2</b>絞る</h3><p>いま取り組みたいものを、3つまでに絞ります。</p></div></li>
+    <li><figure><img src="img/ui3.jpg" width="768" height="1100" alt="選択肢から目標の文をつくる画面"></figure><div><h3><b>3</b>目標にする</h3><p>選択肢を選ぶと、目標の文になります。計画書はPDFで渡せます。</p></div></li>
+    <li><figure><img src="img/ui4.jpg" width="768" height="1100" alt="介入前と介入後を5段階で付ける画面"></figure><div><h3><b>4</b>確かめる</h3><p>介入の前と後で、満足度と実行度を付けます。</p></div></li>
+  </ol>
+</div></section>
+<p class="back"><a href="#home">トップへ戻る</a></p>
+</div>
+<div class="view" id="how-s" hidden>
+<div class="bar b-s"><nav class="tabs" aria-label="アプリを選ぶ"><a href="#how-1"><img src="img/icon_a1.jpg" width="256" height="256" alt="">ADOC</a><a href="#how"><img src="img/icon_a2.jpg" width="256" height="256" alt="">ADOC-2</a><a href="#how-s" aria-current="page"><img src="img/icon_s.jpg" width="256" height="256" alt="">ADOC-S</a><a href="#how-h"><img src="img/icon_h.jpg" width="256" height="256" alt="">ADOC-H</a></nav></div>
+<section class="how lead c-s"><div class="in">
+  <div class="open"><div><h2>使い方</h2><p class="aim"><i>みんなの思いをそろえて、</i><i>1つの目標にする</i></p><p class="sub">学校や園で、先生、保護者、子どもと一緒に</p></div>
+  <div class="use"><img src="img/use_s.webp" width="1200" height="864" alt="男の子がiPadの絵を指さし、先生と作業療法士が一緒に見ている"></div></div>
+</div></section>
+<section class="how steps c-s"><div class="in">
+  <ol>
+    <li><figure><img src="img/s1.jpg" width="768" height="1024" alt="生活の場面の絵が並び、選ばれた数が付いている画面"></figure><div><h3><b>1</b>みんなで選ぶ</h3><p>参加する人が一人ずつ、必要だと思う活動の絵を選びます。</p></div></li>
+    <li><figure><img src="img/s2.jpg" width="768" height="1024" alt="活動に優先順位を付ける画面"></figure><div><h3><b>2</b>絞る</h3><p>優先したいものを、3つまで選びます。</p></div></li>
+    <li><figure><img src="img/s3.jpg" width="768" height="1024" alt="短期ゴールの言葉を選ぶ画面"></figure><div><h3><b>3</b>目標にする</h3><p>いつまでに、どこで、どのように。選ぶと、目標の文になります。</p></div></li>
+    <li><figure><img src="img/s4.jpg" width="768" height="1024" alt="長期目標と短期目標が並ぶ、プラン確認の画面"></figure><div><h3><b>4</b>計画を確かめる</h3><p>長期と短期の目標が、1つの計画にまとまります。</p></div></li>
+  </ol>
+</div></section>
+<p class="back"><a href="#home">トップへ戻る</a></p>
+</div>
+<div class="view" id="how-h" hidden>
+<div class="bar b-h"><nav class="tabs" aria-label="アプリを選ぶ"><a href="#how-1"><img src="img/icon_a1.jpg" width="256" height="256" alt="">ADOC</a><a href="#how"><img src="img/icon_a2.jpg" width="256" height="256" alt="">ADOC-2</a><a href="#how-s"><img src="img/icon_s.jpg" width="256" height="256" alt="">ADOC-S</a><a href="#how-h" aria-current="page"><img src="img/icon_h.jpg" width="256" height="256" alt="">ADOC-H</a></nav></div>
+<section class="how lead c-h"><div class="in">
+  <div class="open"><div><h2>使い方</h2><p class="aim"><i>麻痺のある手を、</i><i>生活の中で</i><i>どう使うか考える</i></p><p class="sub"><i>麻痺やけがの、</i><i>手のリハビリで、</i><i>対象者と一緒に</i></p></div>
+  <div class="use"><img src="img/use_h.webp" width="1200" height="864" alt="女性と作業療法士が、iPadを見ながら手の動きを確かめている"></div></div>
+</div></section>
+<section class="how steps c-h"><div class="in">
+  <ol>
+    <li><figure><img src="img/h1.jpg" width="768" height="1024" alt="料理の場面の絵が並び、4つが選ばれている画面"></figure><div><h3><b>1</b>場面を選ぶ</h3><p>食事、更衣、料理など、手を使う場面の絵を選びます。</p></div></li>
+    <li><figure><img src="img/h2.jpg" width="768" height="1024" alt="選んだ場面に、内容と時刻を書き込む画面"></figure><div><h3><b>2</b>具体的にする</h3><p>何を、何時にするのかを書き込みます。</p></div></li>
+    <li><figure><img src="img/h3.jpg" width="768" height="1024" alt="手を使う場面の一覧を、PDFで出力する画面"></figure><div><h3><b>3</b>渡す</h3><p>PDFにして、紙で対象者に渡せます。</p></div></li>
+    <li><figure><img src="img/h4.jpg" width="768" height="1024" alt="場面ごとに、達成と未達成を付ける画面"></figure><div><h3><b>4</b>確かめる</h3><p>できたことを、一緒に確かめて印を付けます。</p></div></li>
+  </ol>
+  <p class="mid next"><i>橈骨遠位端骨折の方には、</i><i><a class="store" href="#paper">ADOC-DRF（ペーパー版）</a>もあります。</i></p>
+</div></section>
+<p class="back"><a href="#home">トップへ戻る</a></p>
+</div>
+<div class="view" id="apps" hidden>
+<section><div class="in">
+  <h2>アプリの違い</h2>
+  <ul class="diff">
+    <li class="labels" aria-hidden="true"><b>何のために</b><b>誰と</b><b>何を選ぶ</b><b>どこで</b></li>
+    <li><span class="ipad"><img src="img/ui1.jpg" width="768" height="1024" alt="ADOC-2の画面。仕事や学習の絵が並んでいる"></span>
+      <h3><img src="img/icon_a2.jpg" alt="">ADOC、ADOC-2</h3>
+      <dl><div class="why"><dt>何のために</dt><dd><i>大切な作業を見つけて、</i><i>目標にする</i></dd></div><div><dt>誰と</dt><dd>対象者と作業療法士</dd></div><div><dt>何を選ぶ</dt><dd>その人にとって大切な作業</dd></div><div><dt>どこで</dt><dd>病院、施設、在宅</dd></div></dl>
+      <p class="links"><a class="store" href="#how-1">使い方を見る</a><a class="store" href="#paper">ペーパー版</a></p></li>
+    <li><span class="ipad"><img src="img/s1.jpg" width="768" height="1024" alt="ADOC-Sの画面。子どもの生活の絵が並んでいる"></span>
+      <h3><img src="img/icon_s.jpg" alt="">ADOC-S</h3>
+      <dl><div class="why"><dt>何のために</dt><dd><i>みんなの思いをそろえて、</i><i>1つの目標にする</i></dd></div><div><dt>誰と</dt><dd><i>子ども、保護者、先生、</i><i>作業療法士</i></dd></div><div><dt>何を選ぶ</dt><dd><i>できるようになりたいこと、</i><i>なってほしいこと</i></dd></div><div><dt>どこで</dt><dd>学校、園</dd></div></dl>
+      <p class="links"><a class="store" href="#how-s">使い方を見る</a><a class="store" href="#paper">ペーパー版</a></p></li>
+    <li><span class="ipad"><img src="img/h1.jpg" width="768" height="1024" alt="ADOC-Hの画面。料理で手を使う場面の絵が並んでいる"></span>
+      <h3><img src="img/icon_h.jpg" alt="">ADOC-H</h3>
+      <dl><div class="why"><dt>何のために</dt><dd><i>麻痺のある手を、</i><i>生活の中で</i><i>どう使うか考える</i></dd></div><div><dt>誰と</dt><dd>対象者と作業療法士</dd></div><div><dt>何を選ぶ</dt><dd>毎日の中で手を使う動作</dd></div><div><dt>どこで</dt><dd>手のリハビリ</dd></div></dl>
+      <p class="links"><a class="store" href="#how-h">使い方を見る</a><a class="store" href="#paper">ペーパー版</a></p></li>
+  </ul>
+  <h2 class="second">ADOCとADOC-2の違い</h2><p class="sub"><i>目的は同じです。</i><i>選び方と手順が違います。</i></p>
+  <ul class="diff two">
+    <li class="labels" aria-hidden="true"><b>特長</b><b>誰が選ぶ</b><b>優先順位</b><b>確かめる</b></li>
+    <li><span class="ipad"><img src="img/a1.jpg" width="576" height="752" alt="最初のADOCの画面。園芸や旅行など、趣味の絵が並んでいる"></span>
+      <h3><img src="img/icon_a1.jpg" alt="">ADOC</h3>
+      <dl><div class=why><dt>特長</dt><dd><i>二人の考えを並べて、</i><i>すり合わせる</i></dd></div><div><dt>誰が選ぶ</dt><dd><i>対象者と作業療法士が、</i><i>それぞれ選ぶ</i></dd></div><div><dt>優先順位</dt><dd><i>重要度と緊急度で並べ、</i><i>5つまで</i></dd></div><div><dt>確かめる</dt><dd>満足度</dd></div></dl><p class="links"><a class="store" href="#how-1">使い方を見る</a></p></li>
+    <li><span class="ipad"><img src="img/ui1.jpg" width="768" height="1100" alt="ADOC-2の画面。仕事や学習の絵が並んでいる"></span>
+      <h3><img src="img/icon_a2.jpg" alt="">ADOC-2</h3>
+      <dl><div class=why><dt>特長</dt><dd><i>手順を短く、</i><i>目標をより具体的に</i></dd></div><div><dt>誰が選ぶ</dt><dd>対象者が選ぶ</dd></div><div><dt>優先順位</dt><dd>3つまでに絞る</dd></div><div><dt>確かめる</dt><dd>満足度と実行度</dd></div></dl><p class="links"><a class="store" href="#how">使い方を見る</a></p></li>
+  </ul>
+  <p class="mid next"><i>ADOC-2では、仕事の項目と絵が増え、</i><i>介入方法も選べます。</i><br><i>はじめての方には、</i><i>ADOC-2をおすすめします。</i></p>
+  <div class="buy"><h3>アプリの価格と対応言語</h3>
+  <ul><li><b>ADOC</b><span>iPad</span><span>2,500円</span><a class="store" href="https://apps.apple.com/jp/app/id433375610" aria-label="ADOCをApp Storeで見る">App Store</a><small>日本語、英語、韓国語、中国語（簡体字、繁体字）、マオリ語</small></li>
+  <li><b>ADOC-2</b><span>iPad</span><span>1,000円</span><a class="store" href="https://apps.apple.com/jp/app/id1503644803" aria-label="ADOC-2をApp Storeで見る">App Store</a><small>日本語、英語</small></li>
+  <li><b>ADOC-S</b><span>iPhone、iPad</span><span>5,000円</span><a class="store" href="https://apps.apple.com/jp/app/id693966425" aria-label="ADOC-SをApp Storeで見る">App Store</a><small>日本語、英語</small></li>
+  <li><b>ADOC-H</b><span>iPhone、iPad</span><span>1,000円</span><a class="store" href="https://apps.apple.com/jp/app/id998441406" aria-label="ADOC-HをApp Storeで見る">App Store</a><small>日本語、英語</small></li></ul>
+  <p class="fine">価格は2026年12月27日、対応言語は12月28日に、App Storeなどで確かめたものです。</p></div>
+</div></section>
+<p class="back"><a href="#home">トップへ戻る</a></p>
+</div>
+<div class="view" id="patient" hidden>
+<section class="duo"><div class="in">
+  <h2><i>あなたが大切にしてきたことを、</i><i>聞かせてください。</i></h2><p class="sub">気になる絵を、いくつでも押してください。</p>
+  <ul class="cards">
+    <li><button type="button" aria-pressed="false" data-name="料理"><img src="img/c1.jpg" width="520" height="520" alt=""><span>料理</span></button></li>
+    <li><button type="button" aria-pressed="false" data-name="庭いじり"><img src="img/c2.jpg" width="520" height="520" alt=""><span>庭いじり</span></button></li>
+    <li><button type="button" aria-pressed="false" data-name="縫いもの"><img src="img/c3.jpg" width="520" height="520" alt=""><span>縫いもの</span></button></li>
+    <li><button type="button" aria-pressed="false" data-name="大工仕事"><img src="img/c4.jpg" width="520" height="520" alt=""><span>大工仕事</span></button></li>
+    <li><button type="button" aria-pressed="false" data-name="食事"><img src="img/c13.jpg" width="520" height="520" alt=""><span>食事</span></button></li>
+    <li><button type="button" aria-pressed="false" data-name="お風呂"><img src="img/c14.jpg" width="520" height="520" alt=""><span>お風呂</span></button></li>
+    <li><button type="button" aria-pressed="false" data-name="着替え"><img src="img/c15.jpg" width="520" height="520" alt=""><span>着替え</span></button></li>
+    <li><button type="button" aria-pressed="false" data-name="身だしなみ"><img src="img/c16.jpg" width="520" height="520" alt=""><span>身だしなみ</span></button></li>
+    <li><button type="button" aria-pressed="false" data-name="買い物"><img src="img/c17.jpg" width="520" height="520" alt=""><span>買い物</span></button></li>
+    <li><button type="button" aria-pressed="false" data-name="洗濯"><img src="img/c18.jpg" width="520" height="520" alt=""><span>洗濯</span></button></li>
+    <li><button type="button" aria-pressed="false" data-name="散歩"><img src="img/c7.jpg" width="520" height="520" alt=""><span>散歩</span></button></li>
+    <li><button type="button" aria-pressed="false" data-name="仕事"><img src="img/c8.jpg" width="520" height="520" alt=""><span>仕事</span></button></li>
+    <li><button type="button" aria-pressed="false" data-name="読書"><img src="img/c5.jpg" width="520" height="520" alt=""><span>読書</span></button></li>
+    <li><button type="button" aria-pressed="false" data-name="釣り"><img src="img/c6.jpg" width="520" height="520" alt=""><span>釣り</span></button></li>
+    <li><button type="button" aria-pressed="false" data-name="歌"><img src="img/c19.jpg" width="520" height="520" alt=""><span>歌</span></button></li>
+    <li><button type="button" aria-pressed="false" data-name="ペットの世話"><img src="img/c20.jpg" width="520" height="520" alt=""><span>ペットの世話</span></button></li>
+    <li><button type="button" aria-pressed="false" data-name="家族との時間"><img src="img/c9.jpg" width="520" height="520" alt=""><span>家族との時間</span></button></li>
+    <li><button type="button" aria-pressed="false" data-name="友だちとの時間"><img src="img/c10.jpg" width="520" height="520" alt=""><span>友だちとの時間</span></button></li>
+    <li><button type="button" aria-pressed="false" data-name="お祭り"><img src="img/c11.jpg" width="520" height="520" alt=""><span>お祭り</span></button></li>
+    <li><button type="button" aria-pressed="false" data-name="お墓参り"><img src="img/c12.jpg" width="520" height="520" alt=""><span>お墓参り</span></button></li>
+  </ul>
+  <div class="answer" aria-live="polite"><p id="said">絵を選ぶと、ここに言葉が出ます。</p><p id="hint" hidden>この画面を、担当の作業療法士に見せてください。</p></div>
+  <p class="fine mid"><i>ここに無いことでも、かまいません。</i><i>選んだ内容は、どこにも送られません。</i></p>
+</div></section>
+<p class="back"><a href="#home">トップへ戻る</a></p>
+</div>
+<div class="view" id="research" hidden>
+<section class="lead tint"><div class="in">
+  <div class="open"><div><h2>研究、セミナー</h2><p class="aim"><i>ADOCの</i><i>研究と実践報告</i></p></div>
+  <div class="use"><img src="img/s_gakkai_t.webp" width="872" height="692" alt="学会で、棒グラフを示しながら発表している"></div></div>
+</div></section>
+<section class="found"><div class="in">
+  <dl class="proof">
+  <div><dt>最初のADOCを公開</dt><dd>2011<small>年</small></dd></div>
+  <div><dt>ADOCが登場する<i>論文と学会発表</i></dt><dd>603<small>編</small></dd></div>
+  <div><dt>公開中のアプリ</dt><dd>4<small>種類</small></dd></div>
+</dl>
+  <figure class="chart"><figcaption>年ごとの論文と学会発表の数</figcaption>
+  <ol><li><b>11</b><span style="height:12.9%"></span><small>2011</small></li><li><b>8</b><span style="height:9.4%"></span><small class="q">2012</small></li><li><b>18</b><span style="height:21.2%"></span><small class="q">2013</small></li><li><b>52</b><span style="height:61.2%"></span><small class="q">2014</small></li><li><b>42</b><span style="height:49.4%"></span><small>2015</small></li><li><b>34</b><span style="height:40.0%"></span><small class="q">2016</small></li><li><b>44</b><span style="height:51.8%"></span><small class="q">2017</small></li><li><b>30</b><span style="height:35.3%"></span><small class="q">2018</small></li><li><b>27</b><span style="height:31.8%"></span><small class="q">2019</small></li><li><b>25</b><span style="height:29.4%"></span><small>2020</small></li><li><b>29</b><span style="height:34.1%"></span><small class="q">2021</small></li><li><b>51</b><span style="height:60.0%"></span><small class="q">2022</small></li><li><b>85</b><span style="height:100.0%"></span><small class="q">2023</small></li><li><b>57</b><span style="height:67.1%"></span><small class="q">2024</small></li><li><b>58</b><span style="height:68.2%"></span><small>2025</small></li></ol>
+  <p>題名、抄録、キーワードのどれかにADOCが出てくるもの。国内の文献と学会抄録、英語や韓国語の論文を、医中誌Web、PubMed、J-STAGE、CiNii、OpenAlex、学会の抄録集で調べました（2026年10月から12月に検索）。2026年は途中のため、グラフに入れていません。</p></figure>
+  <h3 class="sel">主な論文</h3>
+  <ul class="papers">
+    <li><b>2025</b><span><a href="https://doi.org/10.1177/02692155251344860">目標設定のためのiPadアプリ、ADOC-2の臨床での有用性、妥当性、信頼性</a><small>Clinical Rehabilitation（英語）</small></span></li>
+    <li><b>2025</b><span><a href="https://doi.org/10.1016/j.jht.2024.08.001">橈骨遠位端骨折の方のための、ADOC-DRFの開発</a><small>Journal of Hand Therapy（英語）</small></span></li>
+    <li><b>2024</b><span><a href="https://doi.org/10.32178/jotr.43.5_669">橈骨遠位端骨折患者へのADOC-DRFを使用した作業を基盤とした実践の有効性</a><small>作業療法</small></span></li>
+    <li><b>2023</b><span><a href="https://doi.org/10.32178/jotr.42.3_309">ADOCの臨床および研究での活用状況に関するスコーピングレビュー</a><small>作業療法。論文49編と学会発表129編を整理</small></span></li>
+    <li><b>2021</b><span><a href="https://doi.org/10.2196/33027">多職種での協働的な目標設定にADOCを使う、質的記述的研究</a><small>JMIR Rehabilitation and Assistive Technologies（英語）</small></span></li>
+    <li><b>2019</b><span><a href="https://doi.org/10.1080/19411243.2019.1636748">学校での作業療法で使う、ADOC-Sの開発</a><small>Journal of Occupational Therapy, Schools, &amp; Early Intervention（英語）</small></span></li>
+    <li><b>2018</b><span><a href="https://doi.org/10.1136/bmjopen-2017-018908">英語版ADOCの開発（デルファイ法と現場での試用）</a><small>BMJ Open（英語）</small></span></li>
+    <li><b>2016</b><span><a href="https://doi.org/10.1371/journal.pone.0150374">高齢の入所者を対象にした、ADOCを使う作業療法の予備的なランダム化比較試験</a><small>PLOS ONE（英語）</small></span></li>
+    <li><b>2012</b><span><a href="https://doi.org/10.1002/oti.325">iPadアプリADOCの活用</a><small>Occupational Therapy International（英語）</small></span></li>
+  </ul>
+</div></section>
+<section class="tint"><div class="in">
+  <h2>ADOCプチセミナー</h2><p class="sub">年に2回、オンラインで開いています。</p>
+  <div class="semi">
+    <figure><img src="img/seminar.jpg" width="707" height="1000" alt="2026年第2回ADOCプチセミナーのフライヤー"><figcaption>終了しました</figcaption></figure>
+    <div><h3>前回</h3><p><b>認知症を有するクライエントやその家族へのADOC活用</b></p><p>2026年10月22日<br>講師　村島久美子さん<br><i>（認知症介護研究・研修東京センター）</i></p>
+    <h3>次回</h3><p>日程が決まったら、ここでお知らせします。</p></div>
+  </div>
+</div></section>
+<p class="back"><a href="#home">トップへ戻る</a></p>
+</div>
+<div class="view" id="faq" hidden>
+<section class="lead ask"><div class="in">
+  <div class="open"><div><h2>困ったとき</h2><p class="aim"><i>選んでいくと、</i><i>答えが出ます</i></p></div>
+  <div class="use"><img src="img/s_komatta.webp" width="1032" height="750" alt="作業療法士が、iPadを見ながら首をかしげている"></div></div>
+</div></section>
+<section class="faq"><div class="in">
+  <div class="find" id="find" hidden>
+    <h3 id="f1">どのアプリのことですか</h3>
+    <div class="pick apps5" id="byapp" role="group" aria-labelledby="f1"><button type="button" data-v="a1"><img src="img/icon_a1.jpg" alt="" width="40" height="40">ADOC</button><button type="button" data-v="a2"><img src="img/icon_a2.jpg" alt="" width="40" height="40">ADOC-2</button><button type="button" data-v="s"><img src="img/icon_s.jpg" alt="" width="40" height="40">ADOC-S</button><button type="button" data-v="h"><img src="img/icon_h.jpg" alt="" width="40" height="40">ADOC-H</button><button type="button" data-v="all">買う前に聞きたい</button></div>
+    <div id="step2" hidden><h3 id="f2">どんなことで、お困りですか</h3>
+    <div class="pick" id="bycat" role="group" aria-labelledby="f2"></div></div>
+  </div>
+  <div class="qa" id="qa">
+<h3>ADOC-2</h3>
+<details id="q0" data-app="a2" data-cat="ログイン、パスワード"><summary>ログインできない、パスワードを忘れた</summary><div class="a"><p>アプリを削除して、App Storeから入れ直してください。新しいパスワードで、はじめられます。追加の料金はかかりません。</p><p><b>アプリの中のデータは、すべて消えます。</b></p><p>パスワードは、こちらでは集めていないため、お調べできません。</p></div></details>
+<details id="q1" data-app="a2" data-cat="使い方"><summary>使い方の流れを知りたい</summary><div class="a"><p>絵を選ぶ、絞る、目標にする、確かめる、の順に進みます。</p><p><a class="textlink" href="#how">画面を見ながら確かめる</a></p></div></details>
+<details id="q2" data-app="a2" data-cat="使い方"><summary>計画書を印刷したい、共有したい</summary><div class="a"><p>計画書の画面で、右下にある共有のボタンを押してください。</p></div></details>
+<details id="q3" data-app="a2" data-cat="使い方"><summary>途中でやめたい</summary><div class="a"><p>画面の右上にある「中断」を押してください。</p></div></details>
+<details id="q4" data-app="a2" data-cat="データ、機種変更" data-mail=1><summary>新しいiPadに移したい</summary><div class="a"><p>同じApple Accountのままなら、新しいiPadにも、買い直さずに入れられます。</p><p>対象者のデータを移せるかどうかは、メールでおたずねください。前のiPadのADOC-2は、それまで消さないでください。</p></div></details>
+<details id="q5" data-app="a2" data-cat="購入、使える機種"><summary>使えるiPadを知りたい</summary><div class="a"><p>iPadOS 15以降のiPadで使えます。iPhoneとAndroidでは使えません。</p></div></details>
+<h3>ADOC-S</h3>
+<details id="q6" data-app="s" data-cat="ログイン、パスワード"><summary>パスワードを忘れた</summary><div class="a"><p>アプリを削除して、App Storeから入れ直してください。「新規作成」から、ユーザーを登録し直すと、はじめられます。追加の料金はかかりません。</p><p><b>アプリの中のデータは、すべて消えます。</b></p><p>パスワードは、こちらではお答えできません。</p></div></details>
+<details id="q7" data-app="s" data-cat="ログイン、パスワード"><summary>ログインできない</summary><div class="a"><ol><li>インターネットにつながっているか、確かめてください。ログインとユーザー登録には、接続が必要です。</li><li>はじめて使うときは、ログイン画面の「新規作成」から、ユーザーを登録してください。</li><li>それでも入れないときは、アプリを削除して、入れ直してください。<b>アプリの中のデータは、すべて消えます。</b></li></ol></div></details>
+<details id="q8" data-app="s" data-cat="使い方"><summary>使い方の流れを知りたい</summary><div class="a"><ol><li>「新規作成」から、名前と参加者を入力します。</li><li>参加者が一人ずつ、必要だと思う活動の絵を選びます。</li><li>優先したいものを、3つまで選びます。</li><li>短期ゴールと長期ゴールを、言葉のリストから選んでつくります。</li><li>できたプランを確かめて、「完了」を押します。</li></ol></div></details>
+<details id="q9" data-app="s" data-cat="データ、機種変更"><summary>途中で閉じたら、データは消える？</summary><div class="a"><p>消えません。入力したところまで、自動で保存されます。次に開いたとき、続きからはじめられます。</p></div></details>
+<details id="q10" data-app="s" data-cat="使い方"><summary>選びたい活動が、絵の中にない</summary><div class="a"><p>活動を選ぶ画面の下にあるプラスを押すと、項目を足せます。</p></div></details>
+<details id="q11" data-app="s" data-cat="データ、機種変更"><summary>アップデートの前に、データを控えたい</summary><div class="a"><p>バージョン1.1.0より前のデータは、新しい版に引き継げません。先に、パソコンへ控えてください。Macでの手順です。</p><ol><li>iPhoneかiPadを、ケーブルでMacにつなぎます。</li><li>Finderの左側に出る、端末の名前を選びます。</li><li>「ファイル」を開き、ADOC-Sの中を表示します。</li><li>お子さんの名前のフォルダを、Macにコピーします。</li></ol></div></details>
+<details id="q12" data-app="s" data-cat="データ、機種変更"><summary>入力した内容は、どこに保存される？</summary><div class="a"><p>お子さんについての内容は、こちらでは集めていません。</p><p>ユーザー登録のメールアドレスとパスワードだけは、インターネットを通して、ADOC projectのデータベースに登録されます。</p></div></details>
+<details id="q13" data-app="s" data-cat="購入、使える機種"><summary>使える機種を知りたい</summary><div class="a"><p>App Storeの最新版は、iOS 12以降のiPhoneとiPadで使えます。</p></div></details>
+<h3>ADOC-H</h3>
+<details id="q14" data-app="h" data-cat="ログイン、パスワード"><summary>はじめに出る「PT・OT登録」とは？</summary><div class="a"><p>使う支援者の登録です。登録すると、アプリにパスワードをかけられます。</p></div></details>
+<details id="q15" data-app="h" data-cat="ログイン、パスワード"><summary>ログインできない、パスワードを忘れた</summary><div class="a"><p>アプリを削除して、App Storeから入れ直してください。新しいパスワードで、はじめられます。追加の料金はかかりません。</p><p><b>アプリの中のデータは、すべて消えます。</b></p><p>パスワードは、こちらでは集めていないため、お調べできません。</p></div></details>
+<details id="q16" data-app="h" data-cat="使い方"><summary>PDFを送りたい</summary><div class="a"><ol><li>クライアント一覧の左上にある「Menu」を押します。</li><li>「PDF一覧」を選びます。</li><li>送りたいPDFを選ぶと、メールなどで送れます。</li></ol></div></details>
+<h3>ADOC（最初の版）</h3>
+<details id="q17" data-app="a1" data-cat="ログイン、パスワード"><summary>はじめてのログインで、つまずいた</summary><div class="a"><p>はじめに、管理者とユーザーの、2つの登録が要ります。</p><ol><li>管理者のパスワードを決めます。</li><li>管理者で、もう一度ログインします。</li><li>自分のユーザーをつくります。</li><li>つくったユーザーで、ログインします。</li></ol><p><a class="textlink" href="https://youtu.be/VScU-dFbywE">動画で見る（ログイン）</a></p></div></details>
+<details id="q18" data-app="a1" data-cat="ログイン、パスワード"><summary>パスワードを忘れた</summary><div class="a"><p>アプリを削除して、App Storeから入れ直してください。新しいパスワードで、はじめられます。追加の料金はかかりません。</p><p><b>アプリの中のデータは、すべて消えます。</b></p><p>パスワードは、こちらでは集めていないため、お調べできません。</p></div></details>
+<details id="q19" data-app="a1" data-cat="使い方"><summary>計画書を印刷したい</summary><div class="a"><p>AirPrintで印刷するか、メールで送れます。PDFをケーブルでパソコンに取り出すこともできます。</p><p><a class="textlink" href="https://youtu.be/qZ_8lwAlAyE">動画で見る（PDF印刷）</a></p></div></details>
+<details id="q20" data-app="a1" data-cat="使い方"><summary>途中で保存したい</summary><div class="a"><p><a class="textlink" href="https://youtu.be/XKtETQ3UrZo">動画で見る（途中保存）</a></p></div></details>
+<details id="q21" data-app="a1" data-cat="使い方"><summary>項目を足したい</summary><div class="a"><p><a class="textlink" href="https://youtu.be/J7XSTUBXTHM">動画で見る（項目追加）</a></p></div></details>
+<details id="q22" data-app="a1" data-cat="使い方"><summary>満足度を、もう一度つけたい</summary><div class="a"><p>もう一度つけると、前の結果は上書きされます。先にメモで控えるか、新しく登録してください。</p><p><a class="textlink" href="https://youtu.be/N-Spcwfwu1E">動画で見る（満足度の再評価）</a></p></div></details>
+<details id="q23" data-app="a1" data-cat="データ、機種変更"><summary>新しいiPadに移したい</summary><div class="a"><p>対象者のデータは、ほかのiPadに移せません。計画書をPDFにして、そのPDFを移してください。</p><p>アプリは、同じApple Accountなら、買い直さずに入れられます。</p></div></details>
+<details id="q24" data-app="a1" data-cat="データ、機種変更"><summary>入力した内容は、どこに保存される？</summary><div class="a"><p>iPadの中だけに保存されます。こちらで集めることはありません。インターネットにつながなくても使えます。</p></div></details>
+<h3>どのアプリにも共通</h3>
+<details id="q25" data-app="all" data-cat="購入、使える機種"><summary>月ごとの料金はかかる？</summary><div class="a"><p>かかりません。お支払いは、購入のときの1回だけです。価格は、App Storeで確かめてください。</p><p><a class="textlink" href="#apps">アプリの一覧を見る</a></p></div></details>
+<details id="q26" data-app="all" data-cat="購入、使える機種" data-mail=1><summary>App Storeで見つからない、ダウンロードできない</summary><div class="a"><p>こちらの登録の手続きが原因のことがあります。メールでお知らせください。</p></div></details>
+  </div>
+</div></section>
+<section class="mail"><div class="in mid">
+  <h2>メールで聞く</h2>
+  <p class="sub"><i>アプリの名前、iPadかiPhoneか、</i><i>困っていることを書いて、お送りください。</i><br><i>パスワードと、対象者のお名前などの</i><i>情報は、書かないでください。</i></p>
+  <p><button type="button" class="store" id="mailto">メールを書く</button></p>
+</div></section>
+<p class="back"><a href="#home">トップへ戻る</a></p>
+</div>
+</main>
+
+<footer><div class="in">
+  <div><strong>ADOC project</strong><a href="#faq">お問い合わせ</a></div>
+  <ul><li><a href="#how-1">使い方</a></li><li><a href="#apps">アプリ</a></li><li><a href="#paper">ペーパー版</a></li><li><a href="#patient">リハビリを受ける方へ</a></li></ul>
+  <ul><li><a href="#research">研究、セミナー</a></li><li><a href="#faq">困ったとき</a></li></ul>
+</div></footer>
+<script>
+{const vs=[...document.querySelectorAll('.view')],pos={},id=()=>location.hash.slice(1);
+let cur=null,at=0,link=false,moved=0;const past=[];
+history.scrollRestoration='manual';
+const route=()=>{const v=vs.find(x=>x.id===id())||vs[0];if(cur&&cur!==v){pos[cur.id]=link?at:scrollY;if(link==='go')past.push(cur.id);else if(!link)past.pop()}
+vs.forEach(x=>{x.hidden=x!==v});scrollTo({top:cur&&!link?pos[v.id]||0:0,behavior:'instant'});cur=v;link=false;moved=Date.now()};
+addEventListener('hashchange',route);route();
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;
+if(a.closest('.tabs')){e.preventDefault();const v=vs.find(x=>'#'+x.id===a.getAttribute('href'));if(!v||v===cur)return;
+vs.forEach(x=>{x.hidden=x!==v});cur=v;scrollTo({top:0,behavior:'instant'});if(!e.detail)v.querySelector('.tabs [aria-current]').focus({preventScroll:true});
+try{history.replaceState(history.state,'',location.href.split('#')[0]+a.getAttribute('href'))}catch(_){}return}
+if(a.hash===location.hash){if(cur&&'#'+cur.id!==a.hash){e.preventDefault();vs.forEach(x=>{x.hidden='#'+x.id!==a.hash});cur=vs.find(x=>!x.hidden);scrollTo({top:0,behavior:'instant'})}return}
+at=scrollY;link='go'});
+// 右へスワイプすると、前の画面に戻る
+const back=()=>{const to=past[past.length-1];if(!to)return;const from=id();history.back();
+setTimeout(()=>{if(id()===from)location.hash=to},400)};
+let t=null;
+addEventListener('touchstart',e=>{const p=e.touches[0];t=e.touches.length>1||e.target.closest('.loves')||(window.visualViewport&&visualViewport.scale>1.05)?null:{x:p.clientX,y:p.clientY,at:Date.now()}},{passive:true});
+addEventListener('touchcancel',()=>{t=null});
+addEventListener('touchend',e=>{if(!t)return;const p=e.changedTouches[0],dx=p.clientX-t.x,dy=Math.abs(p.clientY-t.y),s=t;t=null;
+if(dx>70&&dy<dx/2&&Date.now()-s.at<700&&moved<s.at)back()},{passive:true})}
+{const m=document.getElementById('menu');m.addEventListener('click',e=>{if(e.target.closest('a'))m.open=false});
+document.addEventListener('click',e=>{if(!m.contains(e.target))m.open=false})}
+
+{const bs=[...document.querySelectorAll('.cards button')],said=document.getElementById('said'),hint=document.getElementById('hint'),first=said.textContent;
+bs.forEach(b=>b.addEventListener('click',()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');
+const n=bs.filter(x=>x.getAttribute('aria-pressed')==='true').map(x=>x.dataset.name);
+said.textContent=n.length?'わたしが大切にしてきたことは、'+n.join('、')+'です。':first;said.parentNode.classList.toggle('on',n.length>0);hint.hidden=!n.length}))}
+{
+const APPS = {'all':'ADOC','a2':'ADOC-2','s':'ADOC-S','h':'ADOC-H','a1':'ADOC（最初の版）'};
+// メールアドレスは、ページの文にもHTMLにも書かない。「メールを書く」を押したときだけ組み立てて出す
+const addr = () => ['info', ['adocproject', 'com'].join('.')].join(String.fromCharCode(64));
+const write = (b, a, q) => { location.href = mailto(a, q);
+  if (!b.nextElementSibling) { const n = document.createElement('small'); n.className = 'addr'; n.textContent = '開かないときは、' + addr() + ' へ'; b.after(n); } };
+const mailto = (a, q) => 'mailto:' + addr() + '?subject=' + encodeURIComponent((a ? APPS[a] : 'ADOC') + 'について') +
+  '&body=' + encodeURIComponent('アプリ：' + (a ? APPS[a] : '') + '\n使っている機種：\n困っていること：' + (q || '') + '\n\n（パスワードと、対象者のお名前などの情報は、書かないでください）\n');
+document.getElementById('mailto').onclick = e => write(e.currentTarget);
+
+// アプリと困りごとを選ぶと、下の質問をしぼる。選んだものは消さず、いつでも選び直せる
+const CATS = ['ログイン、パスワード', '使い方', 'データ、機種変更', '購入、使える機種'];
+const qa = document.getElementById('qa'), step2 = document.getElementById('step2'), byapp = document.getElementById('byapp'), bycat = document.getElementById('bycat');
+const qs = [...qa.querySelectorAll('details')];
+let app = null, cat = null;
+const mine = () => !app ? [] : qs.filter(d => d.dataset.app === app || d.dataset.app === 'all');
+const mark = (box, v) => box.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
+function show() {
+  const cats = CATS.filter(c => mine().some(d => d.dataset.cat === c));
+  if (cats.length === 1) cat = cats[0]; else if (!cats.includes(cat)) cat = null;
+  step2.hidden = cats.length < 2;
+  bycat.replaceChildren(...cats.map(c => Object.assign(document.createElement('button'), { type: 'button', textContent: c })));
+  [...bycat.children].forEach((b, i) => { b.dataset.v = cats[i]; });
+  mark(byapp, app); list();
+}
+function list() {
+  mark(bycat, cat);
+  const on = cat ? mine().filter(d => d.dataset.cat === cat) : [];
+  qs.forEach(d => { d.hidden = !on.includes(d); d.open = on.length === 1 && d === on[0]; d.classList.toggle('end', d === on[on.length - 1]); });
+  qa.hidden = !on.length;
+}
+byapp.onclick = e => { const b = e.target.closest('button'); if (b) { app = b.dataset.v; show(); } };
+bycat.onclick = e => { const b = e.target.closest('button'); if (b) { cat = b.dataset.v; list(); } };
+qs.filter(d => d.dataset.mail).forEach(d => {
+  const p = document.createElement('p'), b = document.createElement('button');
+  b.type = 'button'; b.className = 'textlink'; b.textContent = 'メールを書く';
+  b.onclick = () => write(b, app, d.querySelector('summary').textContent);
+  p.append(b); d.querySelector('.a').append(p);
+});
+document.getElementById('find').hidden = false;
+show();
+}
+</script>
+</body>
+</html>
