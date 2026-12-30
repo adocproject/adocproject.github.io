@@ -78,7 +78,8 @@
   <button type="button" class="btn" id="mail">Write an email</button>
 </div></section>
 </main>
-<footer><div class="in"><strong>ADOC project</strong><span class="fl"><a href="index.html" lang="ja">日本語</a></span></div></footer>
+<footer><div class="in"><strong>ADOC project</strong><span class="fl"><a href="index.html" lang="ja">日本語</a></span></div>
+<p class="ga">This site uses Google Analytics to understand how it is used. It uses cookies, and information such as the pages you view is sent to Google. We do not collect your name or email address. <a href="https://policies.google.com/technologies/partner-sites?hl=en">How Google uses this information</a></p></footer>
 <script>
 // メールアドレスは、押したときだけ組み立てる（index.html と同じ）
 document.getElementById('mail').onclick = e => {
@@ -86,6 +87,21 @@ document.getElementById('mail').onclick = e => {
   location.href = 'mailto:' + a + '?subject=' + encodeURIComponent('About ADOC');
   if (!e.currentTarget.nextElementSibling) { const n = document.createElement('small'); n.className = 'addr'; n.textContent = 'If your mail app does not open, write to ' + a; e.currentTarget.after(n); }
 };
+</script>
+<script>
+if(/^(www\.)?adocproject\.com$/.test(location.hostname)){
+window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
+gtag('js',new Date());gtag('config','G-4TZ13QM5TN',{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false});
+const vs=[...document.querySelectorAll('.view')];let last=null,ref=document.referrer;
+const see=()=>{const v=vs.find(x=>!x.hidden),k=v?v.id:'';if(k===last)return;
+const u=location.origin+(v&&k!=='home'?'/'+k:location.pathname)+(last===null?location.search:'');
+const h=v&&k!=='home'&&v.querySelector('h2'),t=h?'ADOC｜'+h.textContent+(k.startsWith('how')?'（'+k+'）':''):document.title;
+gtag('set',{page_location:u,page_title:t,page_referrer:ref});gtag('event','page_view');last=k;ref=u};
+see();vs.forEach(v=>new MutationObserver(see).observe(v,{attributes:true,attributeFilter:['hidden']}));
+document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;
+if(/\.pdf$/.test(a.pathname))gtag('event','file_download',{file_name:a.pathname.split('/').pop(),file_extension:'pdf',link_url:a.href});
+else if(a.hostname==='apps.apple.com')gtag('event','app_store_click',{link_url:a.href})});
+const g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-4TZ13QM5TN';document.head.append(g)}
 </script>
 </body>
 </html>

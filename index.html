@@ -130,6 +130,7 @@ header details{display:none;position:relative}
 footer{background:#2f2a27;color:#eee7e0;padding:48px 0 40px;font-size:15px}
 footer .in{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}footer a{text-decoration:none;line-height:36px}footer a:hover{text-decoration:underline}
 footer strong{font-size:20px;display:block}
+footer .ga{grid-column:1/-1;margin:0;font-size:13px;line-height:1.8;color:#cfc5bc}footer .ga a{line-height:inherit;text-decoration:underline;text-underline-offset:3px}
 
 @media(max-width:860px){
  section{padding:64px 0}h2{font-size:25px}.in{padding:0 20px}
@@ -500,6 +501,7 @@ header .lg{display:block;position:relative;font-size:15px}.lg summary{list-style
   <div><strong>ADOC project</strong><a href="#faq">お問い合わせ</a></div>
   <ul><li><a href="#how-1">使い方</a></li><li><a href="#apps">アプリ</a></li><li><a href="#paper">ペーパー版</a></li><li><a href="#patient">リハビリを受ける方へ</a></li></ul>
   <ul><li><a href="#research">研究、セミナー</a></li><li><a href="#faq">困ったとき</a></li><li><a href="en.html" lang="en">English</a></li></ul>
+  <p class="ga">このサイトでは、利用状況を知るために、Googleアナリティクスを使っています。Cookieを使い、見たページなどの情報がGoogleに送られます。お名前やメールアドレスは集めていません。<a href="https://policies.google.com/technologies/partner-sites?hl=ja">Googleによる情報の使い方</a></p>
 </div></footer>
 <script>
 {const vs=[...document.querySelectorAll('.view')],pos={},id=()=>location.hash.slice(1);
@@ -571,6 +573,21 @@ qs.filter(d => d.dataset.mail).forEach(d => {
 document.getElementById('find').hidden = false;
 show();
 }
+</script>
+<script>
+if(/^(www\.)?adocproject\.com$/.test(location.hostname)){
+window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
+gtag('js',new Date());gtag('config','G-4TZ13QM5TN',{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false});
+const vs=[...document.querySelectorAll('.view')];let last=null,ref=document.referrer;
+const see=()=>{const v=vs.find(x=>!x.hidden),k=v?v.id:'';if(k===last)return;
+const u=location.origin+(v&&k!=='home'?'/'+k:location.pathname)+(last===null?location.search:'');
+const h=v&&k!=='home'&&v.querySelector('h2'),t=h?'ADOC｜'+h.textContent+(k.startsWith('how')?'（'+k+'）':''):document.title;
+gtag('set',{page_location:u,page_title:t,page_referrer:ref});gtag('event','page_view');last=k;ref=u};
+see();vs.forEach(v=>new MutationObserver(see).observe(v,{attributes:true,attributeFilter:['hidden']}));
+document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;
+if(/\.pdf$/.test(a.pathname))gtag('event','file_download',{file_name:a.pathname.split('/').pop(),file_extension:'pdf',link_url:a.href});
+else if(a.hostname==='apps.apple.com')gtag('event','app_store_click',{link_url:a.href})});
+const g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-4TZ13QM5TN';document.head.append(g)}
 </script>
 </body>
 </html>
