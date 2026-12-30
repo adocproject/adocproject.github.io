@@ -41,3 +41,11 @@ header .in{height:60px}header nav>a{display:none}
 .duo .in{grid-template-columns:1fr;gap:28px}.steps ol{grid-template-columns:1fr;gap:44px;margin-top:32px}.steps .ipad{width:240px;margin:0 auto}
 .apps,.papers ul{grid-template-columns:1fr;gap:16px;margin-top:28px}.apps li{padding:20px}}
 .off{display:inline-block;padding:4px 14px;border-radius:14px;background:#efebe6;color:var(--soft);font-size:15px;font-weight:700}
+
+/* 日本語のトップと同じ絵 */
+.wideart{padding:0}.wideart .in{grid-template-columns:1fr auto;gap:24px;min-height:600px}.wideart .in>div{padding-bottom:0}
+.art{--u:min(1px,calc(42vw/470));position:relative;width:calc(470*var(--u));height:calc(500*var(--u))}
+.art .dev{position:absolute;left:0;top:0;width:100%;height:100%}
+.fan{position:absolute;right:0;top:50%;transform:translateY(-50%);width:calc(318*var(--u));display:grid;grid-template-columns:repeat(3,1fr);gap:calc(12*var(--u))}
+.fan img{display:block;width:100%;height:auto;border-radius:calc(16*var(--u));background:#fff;box-shadow:0 6px 16px #5b483026}
+@media(max-width:860px){.wideart{padding:36px 0 30px}.wideart .in{grid-template-columns:1fr;gap:26px;min-height:0}.art{--u:min(1px,calc((100vw - 40px)/470));justify-self:center}}
